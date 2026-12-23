@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>opsec-audit</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">opsec-audit<span>{{ version }}</span></div>
+    <nav class="tabs" role="tablist" aria-label="Views">
+      <button role="tab" id="tab-checklist" aria-controls="view-checklist" aria-selected="true">Checklist</button>
+      <button role="tab" id="tab-results" aria-controls="view-results" aria-selected="false">Results</button>
+    </nav>
+    <div class="spacer"></div>
+    <span class="muted privacy">Answers stay in this tab until you save them</span>
+    <button class="button quiet" id="load">Load answers</button>
+    <button class="button" id="save">Save answers</button>
+    <input type="file" id="file" accept="application/json,.json" hidden>
+  </header>
+
+  <div id="message" class="notice error" role="alert" hidden></div>
+
+  <main id="view-checklist" class="layout" role="tabpanel" aria-labelledby="tab-checklist">
+    <aside class="rail">
+      <label>Which describes you best?
+        <select id="profile"></select>
+      </label>
+      <p class="muted hint" id="profile-summary"></p>
+      <ul class="catnav" id="catnav"></ul>
+      <div class="railmeter">
+        <div class="meter"><i class="accent" id="progress"></i></div>
+        <span class="muted" id="progress-text"></span>
+      </div>
+    </aside>
+    <section>
+      <div class="section-head">
+        <h1 id="category-name"></h1>
+        <p class="muted" id="category-summary"></p>
+      </div>
+      <form id="questions" autocomplete="off"></form>
+      <div class="pager">
+        <button class="button" id="previous">Previous</button>
+        <button class="button primary" id="next">Next section</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="view-results" class="results" role="tabpanel" aria-labelledby="tab-results" hidden></main>
+</body>
+</html>
